@@ -18,6 +18,20 @@ pub fn day1() {
     // sort by value
     entries.sort_by(|a, b| b.1.cmp(a.1));
     // get first 3 and multiply. note the u32 cast here as multiplication overflows otherwise.
-    let res: u32 = entries.into_iter().take(3).map(|(id, _)| *id as u32).product();
-    println!("{res:?}")
+    let res: u32 = entries
+        .clone()
+        .into_iter()
+        .take(3)
+        .map(|(id, _)| *id as u32)
+        .product();
+    println!("{res:?}");
+
+    // part 2
+    let res2: u32 = entries
+        .into_iter()
+        .rev()
+        .take(3)
+        .map(|(id, _)| *id as u32)
+        .product();
+    println!("{res2:?}");
 }
